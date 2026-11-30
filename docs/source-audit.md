@@ -56,6 +56,22 @@ not provide a right to obtain or redistribute that artifact.
 | Third-party/license finding | No third-party notice or source text is present in the files. BNRV terminology and the ternary model format remain references only; BNRV source itself remains excluded. | Same. |
 | Decision | **Eligible, not included.** The decision covers these four exact files only. Any dependent LUT, vector, model, or artifact file needs its own audit. | **Eligible, not included.** The decision covers these four exact files only. Any dependent softmax, normalization, model, or artifact file needs its own audit. |
 
+## SA-004 — remaining numerical primitives
+
+All entries below were compared with the unlicensed BNRV `runbit.c`. The
+comparison found no shared nontrivial source line (24 or more characters).
+That is supporting evidence only; BNRV remains excluded and its absent license
+is not cured by this result.
+
+| Candidate pair | Origin and authorship evidence | Dependency / finding | Decision |
+|---|---|---|---|
+| `src/rmsnorm.c`, `include/rmsnorm.h` | Present in the `02_transformer-minimum` root revision and changed in `3d5f6dd67ee6654b686a0792937c8965568945e1`; related `01_project` paths began in `45922e313bc0bd7f9e2f4a2b1a1c8446bcfa168b`. Observed path histories name the project author only. | Q20 integer RMSNorm differs structurally from BNRV's floating-point implementation. | **Eligible, not included.** |
+| `src/ffn.c`, `include/ffn.h` | Present in the `02_transformer-minimum` root revision; exact current bytes occur in `01_project` source at `2e638082fce88461a50c921bb9b33c6339bf70d0` and header at `1a28e8f6c025d7929d6d4fddc8a7849dcbdecfdb`. | Depends on `silu_lut_q20.h`, a generated LUT. That generated file is separately excluded pending an authored-method/reproducibility decision. | **Eligible, not included.** This does not clear the LUT. |
+| `src/classifier.c`, `include/classifier.h` | Present in the `02_transformer-minimum` root revision; changed for XIP and streaming candidates in `3d5f6dd67ee6654b686a0792937c8965568945e1` and `fead1bcf7b8ee68e78593f32cf46b03dcf7d676d`. | Q20/integer classifier with direct little-endian access; no third-party notice found. | **Eligible, not included.** |
+| `src/rope.c`, `include/rope.h` | Present in the `02_transformer-minimum` root revision; exact current bytes occur in `01_project` at `45922e313bc0bd7f9e2f4a2b1a1c8446bcfa168b`. | Q20 rotation primitive; no third-party notice found. | **Eligible, not included.** |
+| `src/softmax.c`, `include/softmax.h` | Present in the `02_transformer-minimum` root revision; exact current bytes occur in `01_project` at `f9033c40ccbf774fd064e553fac6343133718b87`. | Depends on `softmax_lut_q20.h`, a generated LUT, which is excluded pending a separate decision. | **Eligible, not included.** This does not clear the LUT. |
+| `src/ternary.c`, `include/ternary.h` | Present in the `02_transformer-minimum` root revision; exact current bytes occur in `01_project` at `b60b183ec4288c7be6ae5d42fb0a505f63c97ade`. | Packed-ternary dot product; no third-party notice found. | **Eligible, not included.** |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;
