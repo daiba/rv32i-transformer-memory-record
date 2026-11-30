@@ -72,6 +72,16 @@ is not cured by this result.
 | `src/softmax.c`, `include/softmax.h` | Present in the `02_transformer-minimum` root revision; exact current bytes occur in `01_project` at `f9033c40ccbf774fd064e553fac6343133718b87`. | Depends on `softmax_lut_q20.h`, a generated LUT, which is excluded pending a separate decision. | **Eligible, not included.** This does not clear the LUT. |
 | `src/ternary.c`, `include/ternary.h` | Present in the `02_transformer-minimum` root revision; exact current bytes occur in `01_project` at `b60b183ec4288c7be6ae5d42fb0a505f63c97ade`. | Packed-ternary dot product; no third-party notice found. | **Eligible, not included.** |
 
+## SA-005 — platform, entry point, and build boundary
+
+| Candidate | Origin and comparison evidence | Decision |
+|---|---|---|
+| `src/start.S` | `02_transformer-minimum` root source, with later stack-measurement/guard changes. Its history names the project author only. Comparison with BNRV `riscv/start.S` found distinct startup structure and no shared nontrivial source line; BNRV's source remains excluded. | **Eligible, not included.** |
+| `src/linker.ld`, `src/linker-f0-stack-2k.ld` | The former exactly occurs in `01_project` revision `ea3589cb6d69af8f46f7246bcd108d33c8875236`; the latter was introduced in `02_transformer-minimum` revision `fead1bcf7b8ee68e78593f32cf46b03dcf7d676d`. Both differ structurally from BNRV `riscv/app.ld`, with no shared nontrivial source line in the comparison. | **Eligible, not included.** |
+| `src/qemu.c`, `include/qemu.h`, `src/uart.c`, `include/uart.h`, `scripts/run-qemu-test.sh` | Exact bytes occur in `01_project` revisions `8ed02d8db367b36a5fd3b6a3250430d0c7cabdf0`, `b60b183ec4288c7be6ae5d42fb0a505f63c97ade`, and `de094e50f3c945d047b694a5ffabe721bf5f1766` respectively. No matching BNRV platform source file was found. They target documented QEMU `virt` / UART device interfaces and do not bundle third-party code. | **Eligible, not included.** |
+| `src/u1_f1_static_view_main.c` | Introduced for F1 and changed for exp-059/060; observed history names the project author only. No matching BNRV test-entry file was found. It depends on the pending model core and on `u1_f1_incremental_fixture.h`, a generated fixture header that is excluded. | **Eligible, not included.** The entry source does not clear its core or fixture dependencies. |
+| Existing `Makefile` | Project-authored history exists, but this 923-line file enumerates excluded artifacts, generated fixtures, historical candidates, and unaudited tools. Publishing it verbatim would create a misleading and non-self-contained public build surface. | **Excluded from the initial public subset.** Write a minimal public build file only after the selected source/dependency set is cleared. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;
