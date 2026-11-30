@@ -1,0 +1,15 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Canonical legal code:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Human-readable deed:
+https://creativecommons.org/licenses/by/4.0/
+
+This repository applies CC BY 4.0 only to repository-authored documentation,
+reports, figures, and resource tables where a file states that scope or is
+listed as repository-authored in NOTICE.md. It does not apply to third-party
+material, model artifacts, datasets, tokenizers, checkpoints, or upstream
+material that is absent from this repository.
+
+The canonical legal code at the URI above is the controlling license text.

@@ -1,0 +1,54 @@
+# RV32I Transformer Minimum
+
+RV32I だけで固定小型 Transformer workload を実行する際、実装側のメモリを
+どこまで削減できるかを記録する研究リポジトリです。
+
+本リポジトリが公開するのは、**claim、workload contract、resource accounting、
+provenance、再現手順**です。モデル artifact、checkpoint、raw export、tokenizer、
+dataset、および `BNRV` clone は配布しません。
+
+## Selected result
+
+Selected configuration: `u1_exp049_selected_historical_q20_f1_context16_trusted_static_view`
+(exp-060; closure exp-061).
+
+| Resource class | Bytes | Boundary |
+|---|---:|---|
+| Program ROM | 44,612 | `.text` + non-model `.rodata` |
+| Model ROM | 728,116 | complete fixed BNQ1, XIP/read-only |
+| mutable `.bss` | 71,124 | 5,568 workspace + 65,536 K/V + 20 control/diagnostics |
+| K/V cache | 65,536 | 8 layers × 16 positions × 64 KV dimensions × K/V × 4 B |
+| stack reservation | 2,048 | guarded target reservation |
+| observed stack high-water | 776 | fixed fixture/toolchain observation |
+
+The fixed U1 BNQ1 identity is SHA-256
+`b41d52b5ebabb645a0b741e757356266b24cacb2f05cc08fc5772774c23efd14`,
+728,116 bytes. The hash identifies the workload artifact; it is **not** a
+right to obtain or redistribute it.
+
+## Scope and limits
+
+- Workload: direct token IDs; deterministic `baseline_q20` semantics;
+  complete incremental causal forward; implementation context capacity 16;
+  RV32I/ILP32/bare metal.
+- The artifact declares maximum context 512, which is distinct from the
+  implementation cache capacity 16.
+- The selected exp-060 build verifies a pinned artifact before build/test, then
+  uses a trusted static view. It does not provide target-runtime malformed
+  artifact rejection.
+- exp-059 remains a valid runtime-parser alternative (Program ROM 46,100 B)
+  when target-side BNQ1 structural validation is required.
+- This is not a lower bound, general language-capability result, tokenizer or
+  generation implementation, cycle/throughput/energy result, or physical-area
+  claim.
+
+See [claims and scope](docs/claims-and-scope.md), the
+[publication inventory](docs/provenance-inventory.md), and the
+[artifact-free reproduction tiers](docs/reproduction-tiers.md).
+
+## Licensing
+
+Repository-authored code/scripts are [MIT](LICENSE). Repository-authored
+documentation/tables/figures are [CC BY 4.0](LICENSES/CC-BY-4.0.txt). These
+licenses apply only to material for which this repository has authority to
+grant them. See [NOTICE.md](NOTICE.md) and [THIRD_PARTY.md](THIRD_PARTY.md).

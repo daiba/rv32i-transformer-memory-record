@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this research record, please cite it using the metadata below."
+title: "RV32I Transformer Minimum: fixed-artifact F1/context-16 research record"
+authors:
+  - family-names: Daiba
+    given-names: Keiichi
+license: MIT
+abstract: >-
+  Research record for deterministic-Q20 incremental causal inference of a
+  fixed BNRV-derived Transformer artifact on bare-metal RV32I, with separate
+  accounting for program ROM, XIP model ROM, mutable workspace, K/V cache, and
+  stack.
+keywords:
+  - RISC-V
+  - RV32I
+  - Transformer
+  - bare metal
+  - resource accounting

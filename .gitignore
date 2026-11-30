@@ -1,0 +1,22 @@
+# Local agent and environment state
+.hippo/
+.venv/
+
+# Build and generated outputs
+build/
+*.o
+*.d
+*.elf
+*.map
+*.bin
+
+# Model/data artifacts: record provenance and hashes, never publish payloads.
+*.bnq1
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.parquet
+
+# Editor/OS state
+.DS_Store
