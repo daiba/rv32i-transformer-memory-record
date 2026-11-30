@@ -35,10 +35,29 @@ The verifier's fixed hash, byte count, and structural metadata identify the
 excluded workload artifact. They are published as audit metadata only and do
 not provide a right to obtain or redistribute that artifact.
 
+## SA-002 — model interface and execution core
+
+| Field | `src/model.c` | `include/model.h` |
+|---|---|---|
+| Origin repository/revision | `02_transformer-minimum` at `afc6aec4d9d3c19c4435458f81afece70707d047` | Same |
+| Introduction evidence | Added as 532 lines in root revision `29065f21758cb38f91ae8cfc24440039fab49950`; later changed for F0/F1/U1 candidates, including `8871d99028a6d29a0c374d8b466236c60941133f`. | Added as 154 lines in the same root revision; later changed for F0/F1/U1 candidates, including `8871d99028a6d29a0c374d8b466236c60941133f`. |
+| Internal relationship | Current bytes differ from the inspected `01_project` revision. `01_project` history traces its related implementation to `ea3589cb6d69af8f46f7246bcd108d33c8875236` and later authored changes. | Current bytes differ from the inspected `01_project` revision. Its related `01_project` history begins at the same parser/workspace phase and later authored changes. |
+| Upstream comparison | The BNRV checkout contains `runbit.c` and `riscv/run.c`, which implement Transformer forward traversal using a different floating-point/raw-artifact program structure. This candidate implements a BNQ1 parser, fixed-point workspace, and trusted static view; no matching BNQ1 verifier/parser file was found. Functional concepts (Transformer forward, RMSNorm, attention, ternary projections) nevertheless overlap. | The interface defines BNQ1 layout, workspace, and forward APIs absent as matching headers in the inspected BNRV tree. Its terminology and workload semantics overlap with BNRV. |
+| Third-party/license finding | BNRV has no explicit license identified in the audited checkout. A functional difference is not sufficient to establish independent authorship or redistribution clearance. | Same. |
+| Decision | **Pending. Do not copy.** Require a function-level comparison record against BNRV and any other consulted reference, plus an authorship review or clean-room rewrite decision. | **Pending. Do not copy.** Require the same evidence and a compatible decision for the implementation it exposes. |
+
+## Repository-history limitation
+
+`01_project` and `02_transformer-minimum` have separate Git root histories;
+their revisions cannot be compared as one ancestor/descendant range. Similar
+paths, matching bytes, or a sole-author history therefore establish neither
+file provenance nor redistribution clearance. Each future candidate must be
+compared by content and by its own history.
+
 ## Next audit set
 
-The exp-060 target depends on a larger core (`model`, attention, normalization,
-FFN, classifier, fixed-point, platform startup, linker, and fixture paths).
-Those files are **Pending**. They must be traced through both internal
-repositories and compared against relevant upstream references before any
-source inclusion decision.
+The remaining exp-060 dependencies (`attention`, normalization, FFN,
+classifier, fixed-point, platform startup, linker, and fixture paths) are
+**Pending**. They must be traced through both internal repositories and
+compared against relevant upstream references before any source inclusion
+decision.
