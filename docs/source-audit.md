@@ -46,6 +46,16 @@ not provide a right to obtain or redistribute that artifact.
 | Third-party/license finding | BNRV has no explicit license identified in the audited checkout. A functional difference is not sufficient to establish independent authorship or redistribution clearance. | Same. |
 | Decision | **Pending. Do not copy.** Require a function-level comparison record against BNRV and any other consulted reference, plus an authorship review or clean-room rewrite decision. | **Pending. Do not copy.** Require the same evidence and a compatible decision for the implementation it exposes. |
 
+## SA-003 — fixed-point and attention primitives
+
+| Field | `src/fixed_point.c`, `include/fixed_point.h` | `src/attention.c`, `include/attention.h` |
+|---|---|---|
+| Origin repository/revision | `02_transformer-minimum` at `afc6aec4d9d3c19c4435458f81afece70707d047`; each path was added in its root revision. | Same. |
+| Internal origin evidence | Exact current bytes also occur in `01_project`: source at `2e638082fce88461a50c921bb9b33c6339bf70d0`, header at `1a28e8f6c025d7929d6d4fddc8a7849dcbdecfdb`. Their full path histories list the project author only. | Exact current bytes also occur in `01_project` at `2e638082fce88461a50c921bb9b33c6339bf70d0`. Their full path histories list the project author only. |
+| Upstream comparison | Compared with the unlicensed BNRV `runbit.c`. This implementation is a Q20, saturating, shift/add integer arithmetic design with explicit two-word products; BNRV uses a different floating-point implementation. The comparison found no shared nontrivial source line (24 or more characters); this is supporting evidence, not a proof of non-derivation. | Compared with the unlicensed BNRV `runbit.c`. This implementation uses Q20 arithmetic, project-local cache/layout interfaces, and explicit RV32I helper avoidance; BNRV has a different floating-point forward structure. The same line-comparison diagnostic found no shared nontrivial source line. |
+| Third-party/license finding | No third-party notice or source text is present in the files. BNRV terminology and the ternary model format remain references only; BNRV source itself remains excluded. | Same. |
+| Decision | **Eligible, not included.** The decision covers these four exact files only. Any dependent LUT, vector, model, or artifact file needs its own audit. | **Eligible, not included.** The decision covers these four exact files only. Any dependent softmax, normalization, model, or artifact file needs its own audit. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;
