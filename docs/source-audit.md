@@ -1,0 +1,44 @@
+# Source inclusion audit
+
+This register records a file-level screening decision before any implementation
+source is copied into this repository. It is a provenance record, not legal
+advice or a grant of rights in excluded material.
+
+## Decision labels
+
+- **Eligible, not included**: the reviewed evidence does not identify an
+  excluded upstream source dependency in the file. Inclusion still requires a
+  separate review of the exact copied bytes.
+- **Pending**: do not copy the file. More provenance, comparison, or license
+  evidence is required.
+- **Excluded**: do not copy the file under the present publication boundary.
+
+A Git author/history record is authorship evidence, not by itself proof that a
+file is free of third-party material.
+
+## SA-001 — U1 trusted-artifact verifier
+
+| Field | Record |
+|---|---|
+| Candidate | `scripts/verify-u1-static-model-artifact.py` |
+| Origin repository/revision | `02_transformer-minimum` at `afc6aec4d9d3c19c4435458f81afece70707d047` |
+| Introduction revision | `8871d99028a6d29a0c374d8b466236c60941133f` (`experiments: add U1 trusted static view candidate`) |
+| Git history observed | Introduced as a 43-line new file; its path history has the listed project author only. |
+| Classification | Project-authored Python verification utility; it does not contain the artifact payload. |
+| Transformation proposed | None. If included later, copy verbatim with an adjacent provenance record and MIT notice. |
+| Dependencies | Python standard library only: `hashlib`, `struct`, `sys`, and `pathlib`. No dependency code is bundled. |
+| Upstream comparison | The audited BNRV checkout (`81a498f9dabd4e9cf6ca10e424d0e6ad106dfb3e`) contains no file or identifier matching this verifier in the initial search. This is not a license finding for BNRV and does not clear any BNRV source. |
+| Third-party/license finding | No third-party source text or notice was found in this candidate. BNRV remains excluded because its checkout has no identified explicit license. |
+| Decision | **Eligible, not included.** The decision is limited to this verifier; it does not clear the BNQ1 artifact, the model implementation, generated fixtures, or any other source file. |
+
+The verifier's fixed hash, byte count, and structural metadata identify the
+excluded workload artifact. They are published as audit metadata only and do
+not provide a right to obtain or redistribute that artifact.
+
+## Next audit set
+
+The exp-060 target depends on a larger core (`model`, attention, normalization,
+FFN, classifier, fixed-point, platform startup, linker, and fixture paths).
+Those files are **Pending**. They must be traced through both internal
+repositories and compared against relevant upstream references before any
+source inclusion decision.

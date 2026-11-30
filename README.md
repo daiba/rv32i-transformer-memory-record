@@ -43,7 +43,8 @@ right to obtain or redistribute it.
   claim.
 
 See [claims and scope](docs/claims-and-scope.md), the
-[publication inventory](docs/provenance-inventory.md), and the
+[publication inventory](docs/provenance-inventory.md), the
+[file-level source audit](docs/source-audit.md), and the
 [artifact-free reproduction tiers](docs/reproduction-tiers.md).
 
 ## Licensing
