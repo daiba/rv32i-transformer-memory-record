@@ -49,7 +49,8 @@ See [claims and scope](docs/claims-and-scope.md), the
 [SiLU LUT specification](docs/silu-lut-q20-specification.md), the
 [clean-room Q20 primitive contract](docs/clean-room-q20-primitive-contract.md),
 the [clean-room model-core/API contracts](docs/clean-room-model-core-contract.md),
-and the [clean-room static model-view contract](docs/clean-room-static-model-view-contract.md).
+the [clean-room static model-view contract](docs/clean-room-static-model-view-contract.md),
+and the [synthetic Transformer-layer assembly contract](docs/clean-room-synthetic-transformer-layer-contract.md).
 
 ## Public synthetic Q20 check
 

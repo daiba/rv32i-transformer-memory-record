@@ -218,6 +218,15 @@ is not cured by this result.
 | Inputs and exclusions | Contains no artifact layout, model cache payload, fixture, existing cache source, or BNRV source. |
 | Decision | **Included.** It is synthetic state infrastructure only. |
 
+## SA-020 — clean-room synthetic Transformer-layer contract
+
+| Field | Record |
+|---|---|
+| Candidate | `docs/clean-room-synthetic-transformer-layer-contract.md` |
+| Classification | Repository-authored assembly/design contract. |
+| Inputs and exclusions | Composes only public synthetic component contracts. It has no artifact layout, weight, fixture, existing model core, or BNRV source. |
+| Decision | **Included as documentation.** It does not clear a Transformer-layer implementation or selected-artifact compatibility. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;
