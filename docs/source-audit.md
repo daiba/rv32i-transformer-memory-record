@@ -200,6 +200,15 @@ is not cured by this result.
 | Behavior boundary | Supports no-RoPE contiguous K/V state with at most 16 positions and 4,096 dimensions. It is not selected-workload attention or artifact-equivalence evidence. |
 | Decision | **Included.** It is clean-room synthetic infrastructure only. |
 
+## SA-018 — clean-room Q20 rotary-pair subset
+
+| Field | Record |
+|---|---|
+| Candidate | `docs/clean-room-q20-rotary-contract.md`, `include/cleanroom_q20_rotary.h`, `src/cleanroom_q20_rotary.c`, `tests/host/test_cleanroom_q20_rotary.c`, `Makefile` |
+| Classification | New repository-authored Q20 rotary-pair primitive and synthetic host test. |
+| Inputs and exclusions | Uses caller-provided coefficients only; it contains no RoPE frequency schedule, artifact-derived table, fixture, existing RoPE source, or BNRV source. |
+| Decision | **Included.** It is not a selected-model RoPE implementation or equivalence claim. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;
