@@ -170,6 +170,16 @@ is not cured by this result.
 | Behavior boundary | The generator's Python/libm output is not claimed to be exact-byte portable across runtimes. The component validates lookup/clamping against whichever local table was generated; it does not claim selected-artifact equivalence. |
 | Decision | **Included.** The generated LUT header remains excluded from Git. |
 
+## SA-015 — clean-room Q20 FFN subset
+
+| Field | Record |
+|---|---|
+| Candidate | `docs/clean-room-q20-ffn-contract.md`, `include/cleanroom_q20_ffn.h`, `src/cleanroom_q20_ffn.c`, `tests/host/test_cleanroom_q20_ffn.c`, `Makefile` |
+| Classification | New repository-authored synthetic gated-FFN contract, composition component, and host test. |
+| Inputs and exclusions | Composes only the included authored Q20-dense projection and local generated SiLU lookup interfaces. It contains no model weight, ternary encoding, artifact layout, fixture, prediction, existing FFN source, or BNRV source. |
+| Behavior boundary | Supports the `cr_q20_ffn_v1` synthetic profile only. Its workspace/output transaction rule does not establish selected-model behavior or resource accounting. |
+| Decision | **Included.** It is clean-room composition infrastructure, not selected-workload inference evidence. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;
