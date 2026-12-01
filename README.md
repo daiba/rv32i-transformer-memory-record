@@ -50,6 +50,19 @@ See [claims and scope](docs/claims-and-scope.md), the
 [clean-room Q20 primitive contract](docs/clean-room-q20-primitive-contract.md),
 and the [clean-room model-core/API contracts](docs/clean-room-model-core-contract.md).
 
+## Public synthetic Q20 check
+
+The repository-authored `cr_q20_v1` reference implementation and its synthetic
+host test do not need a model artifact or fixture:
+
+```sh
+make test-q20
+```
+
+A passing result checks only the published Q20 contract. It is not a
+reproduction of the selected U1 workload or evidence of historical
+`baseline_q20` equivalence.
+
 ## Licensing
 
 Repository-authored code/scripts are [MIT](LICENSE). Repository-authored

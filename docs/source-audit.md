@@ -101,6 +101,16 @@ is not cured by this result.
 | Transformation proposed | None. A future implementation must be independently authored from this contract and independently audited. |
 | Decision | **Included as documentation.** This decision does not clear any model-core implementation. |
 
+## SA-008 — clean-room Q20 reference subset
+
+| Field | Record |
+|---|---|
+| Candidate | `include/cleanroom_q20.h`, `src/cleanroom_q20.c`, `tests/host/test_cleanroom_q20.c`, `Makefile` |
+| Classification | New repository-authored Q20 reference implementation, synthetic host test, and minimal build entry. |
+| Inputs and exclusions | Implemented from `docs/clean-room-q20-primitive-contract.md`. It contains no model artifact, artifact layout, fixture, prediction, copied numerical primitive, or third-party source. |
+| Dependencies | C11 implementation with standard headers only; the test uses the host C compiler. No generated LUT is required. The use of `int64_t` is explicit and any future RV32I build must audit resulting helper/runtime dependencies. |
+| Decision | **Included.** It validates only `cr_q20_v1`; it makes no historical `baseline_q20` equivalence or selected-workload claim. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;
