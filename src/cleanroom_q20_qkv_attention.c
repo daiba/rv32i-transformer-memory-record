@@ -7,6 +7,6 @@ cr_q20_qkv_status cr_q20_qkv_attention_apply(const int32_t *input,const cr_model
  if(l>=c->layers||p>=CR_KV_CACHE_CAPACITY||!shape(q,c)||!shape(k,c)||!shape(v,c)||q->input_dim!=k->input_dim||q->input_dim!=v->input_dim)return CR_Q20_QKV_INVALID_SHAPE;
  if(cr_q20_dense_project(q,input,query)!=CR_Q20_DENSE_OK||cr_q20_dense_project(k,input,key)!=CR_Q20_DENSE_OK||cr_q20_dense_project(v,input,value)!=CR_Q20_DENSE_OK)return CR_Q20_QKV_PROJECTION_FAILURE;
  if(cr_kv_cache_append(c,l,p,key,value)!=CR_KV_OK)return CR_Q20_QKV_CACHE_FAILURE;
- if(cr_q20_causal_attention_from_cache(query,c,l,p+1,scores,probabilities,output)!=CR_Q20_ATTENTION_OK)return CR_Q20_QKV_ATTENTION_FAILURE;
+ if(cr_q20_causal_attention_from_cache(query,c,l,p+1,scores,probabilities,output)!=CR_Q20_ATTENTION_OK){(void)cr_kv_cache_clear_entry(c,l,p);return CR_Q20_QKV_ATTENTION_FAILURE;}
  return CR_Q20_QKV_OK;
 }
