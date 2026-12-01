@@ -10,11 +10,12 @@ Q20_TEST := $(BUILD_DIR)/test_cleanroom_q20
 SYNTHETIC_MODEL_TEST := $(BUILD_DIR)/test_cleanroom_synthetic_model
 STATIC_MODEL_VIEW_TEST := $(BUILD_DIR)/test_cleanroom_static_model_view
 Q20_DENSE_PROJECTION_TEST := $(BUILD_DIR)/test_cleanroom_q20_dense_projection
+Q20_RMSNORM_TEST := $(BUILD_DIR)/test_cleanroom_q20_rmsnorm
 RV32_Q20_TEST := $(BUILD_DIR)/test_cleanroom_q20_rv32.elf
 RV32_Q20_DENSE_PROJECTION_TEST := $(BUILD_DIR)/test_cleanroom_q20_dense_projection_rv32.elf
 RV32_SYNTHETIC_MODEL_TEST := $(BUILD_DIR)/test_cleanroom_synthetic_model_rv32.elf
 
-.PHONY: test-q20 test-synthetic-model test-static-model-view test-q20-dense-projection test-q20-rv32 test-q20-dense-projection-rv32 test-synthetic-model-rv32
+.PHONY: test-q20 test-synthetic-model test-static-model-view test-q20-dense-projection test-q20-rmsnorm test-q20-rv32 test-q20-dense-projection-rv32 test-synthetic-model-rv32
 
 test-q20: $(Q20_TEST)
 	$(Q20_TEST)
@@ -27,6 +28,9 @@ test-static-model-view: $(STATIC_MODEL_VIEW_TEST)
 
 test-q20-dense-projection: $(Q20_DENSE_PROJECTION_TEST)
 	$(Q20_DENSE_PROJECTION_TEST)
+
+test-q20-rmsnorm: $(Q20_RMSNORM_TEST)
+	$(Q20_RMSNORM_TEST)
 
 test-q20-rv32: $(RV32_Q20_TEST)
 	$(QEMU_RISCV32) -machine virt -nographic -bios none -kernel $(RV32_Q20_TEST)
@@ -48,6 +52,9 @@ $(STATIC_MODEL_VIEW_TEST): src/cleanroom_static_model_view.c include/cleanroom_s
 
 $(Q20_DENSE_PROJECTION_TEST): src/cleanroom_q20_dense_projection.c include/cleanroom_q20_dense_projection.h include/cleanroom_static_model_view.h tests/host/test_cleanroom_q20_dense_projection.c | $(BUILD_DIR)
 	$(CC) $(CPPFLAGS) $(CFLAGS) src/cleanroom_q20_dense_projection.c tests/host/test_cleanroom_q20_dense_projection.c -o $@
+
+$(Q20_RMSNORM_TEST): src/cleanroom_q20_rmsnorm.c include/cleanroom_q20_rmsnorm.h include/cleanroom_static_model_view.h tests/host/test_cleanroom_q20_rmsnorm.c | $(BUILD_DIR)
+	$(CC) $(CPPFLAGS) $(CFLAGS) src/cleanroom_q20_rmsnorm.c tests/host/test_cleanroom_q20_rmsnorm.c -o $@
 
 $(RV32_Q20_TEST): src/cleanroom_q20.c include/cleanroom_q20.h tests/rv32/start.S tests/rv32/linker.ld tests/rv32/test_cleanroom_q20.c | $(BUILD_DIR)
 	$(RISCV_CC) $(CPPFLAGS) $(RISCV_CFLAGS) -Wl,-T,tests/rv32/linker.ld -Wl,--gc-sections tests/rv32/start.S src/cleanroom_q20.c tests/rv32/test_cleanroom_q20.c -lgcc -o $@

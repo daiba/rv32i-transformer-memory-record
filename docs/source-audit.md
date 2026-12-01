@@ -150,6 +150,16 @@ is not cured by this result.
 | Behavior boundary | Supports only row-major Q20-dense matrices with at most 4,096 input elements and an `int64_t` reference accumulator. It deliberately does not implement or claim compatibility with the selected model's ternary projections. |
 | Decision | **Included.** It is a reusable clean-room component, not selected-workload inference evidence. |
 
+## SA-013 — clean-room Q20 RMSNorm subset
+
+| Field | Record |
+|---|---|
+| Candidate | `docs/clean-room-q20-rmsnorm-contract.md`, `include/cleanroom_q20_rmsnorm.h`, `src/cleanroom_q20_rmsnorm.c`, `tests/host/test_cleanroom_q20_rmsnorm.c`, `Makefile` |
+| Classification | New repository-authored integer RMSNorm contract, reference component, and synthetic host test. |
+| Inputs and exclusions | Implemented from a newly specified Q20 integer method. It contains no artifact-derived scale values, model layout, fixture, existing RMSNorm primitive, or BNRV source. |
+| Behavior boundary | Supports the explicit `cr_q20_rmsnorm_v1` input/scale range and a 4,096-element maximum to keep its signed-64-bit accumulator safe. It does not claim `baseline_q20` or selected-artifact equivalence. |
+| Decision | **Included.** It is a clean-room numerical component, not selected-workload inference evidence. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;
