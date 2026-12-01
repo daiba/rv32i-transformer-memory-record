@@ -103,7 +103,7 @@ $(Q20_ROTARY_TEST): src/cleanroom_q20_rotary.c include/cleanroom_q20_rotary.h te
 	$(CC) $(CPPFLAGS) $(CFLAGS) src/cleanroom_q20_rotary.c tests/host/test_cleanroom_q20_rotary.c -o $@
 
 $(Q20_ATTENTION_TEST): src/cleanroom_q20_causal_attention.c include/cleanroom_q20_causal_attention.h src/cleanroom_q20_softmax.c include/cleanroom_q20_softmax.h tests/host/test_cleanroom_q20_causal_attention.c $(SOFTMAX_LUT_HEADER) | $(BUILD_DIR)
-	$(CC) $(CPPFLAGS) -I$(GENERATED_DIR) $(CFLAGS) src/cleanroom_q20_softmax.c src/cleanroom_q20_causal_attention.c tests/host/test_cleanroom_q20_causal_attention.c -o $@
+	$(CC) $(CPPFLAGS) -I$(GENERATED_DIR) $(CFLAGS) src/cleanroom_kv_cache.c src/cleanroom_q20_softmax.c src/cleanroom_q20_causal_attention.c tests/host/test_cleanroom_q20_causal_attention.c -o $@
 
 $(SOFTMAX_LUT_HEADER): scripts/generate-softmax-exp-lut-q20.py | $(GENERATED_DIR)
 	$(PYTHON) scripts/generate-softmax-exp-lut-q20.py --output $@

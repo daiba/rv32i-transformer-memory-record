@@ -196,7 +196,7 @@ is not cured by this result.
 |---|---|
 | Candidate | `docs/clean-room-q20-causal-attention-contract.md`, `include/cleanroom_q20_causal_attention.h`, `src/cleanroom_q20_causal_attention.c`, `tests/host/test_cleanroom_q20_causal_attention.c`, `Makefile` |
 | Classification | New repository-authored synthetic causal-attention component and host test. |
-| Inputs and exclusions | Composes only the included synthetic Q20 softmax. It contains no RoPE, model projection, K/V artifact layout, fixture, prediction, existing attention source, or BNRV source. |
+| Inputs and exclusions | Composes only the included synthetic Q20 softmax and K/V cache APIs. It contains no RoPE, model projection, K/V artifact layout, fixture, prediction, existing attention source, or BNRV source. |
 | Behavior boundary | Supports no-RoPE contiguous K/V state with at most 16 positions and 4,096 dimensions. It is not selected-workload attention or artifact-equivalence evidence. |
 | Decision | **Included.** It is clean-room synthetic infrastructure only. |
 
