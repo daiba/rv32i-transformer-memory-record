@@ -140,6 +140,16 @@ is not cured by this result.
 | Behavior boundary | The sole accepted projection profile is the newly specified Q20-dense synthetic profile. This validator cannot validate or execute the selected ternary model artifact, and a successful synthetic validation makes no historical equivalence claim. |
 | Decision | **Included.** It is clean-room contract infrastructure, not a Transformer forward implementation. |
 
+## SA-012 — clean-room Q20-dense projection subset
+
+| Field | Record |
+|---|---|
+| Candidate | `docs/clean-room-q20-dense-projection-contract.md`, `include/cleanroom_q20_dense_projection.h`, `src/cleanroom_q20_dense_projection.c`, `tests/host/test_cleanroom_q20_dense_projection.c`, `tests/rv32/test_cleanroom_q20_dense_projection.c`, `Makefile` |
+| Classification | New repository-authored Q20-dense projection contract, reference component, and synthetic host/RV32I-QEMU tests. |
+| Inputs and exclusions | Implemented from the new public Q20 contract and typed-view interface. It contains no ternary packing, model weight, artifact-derived layout, fixture, existing projection primitive, or BNRV source. |
+| Behavior boundary | Supports only row-major Q20-dense matrices with at most 4,096 input elements and an `int64_t` reference accumulator. It deliberately does not implement or claim compatibility with the selected model's ternary projections. |
+| Decision | **Included.** It is a reusable clean-room component, not selected-workload inference evidence. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;
