@@ -209,6 +209,15 @@ is not cured by this result.
 | Inputs and exclusions | Uses caller-provided coefficients only; it contains no RoPE frequency schedule, artifact-derived table, fixture, existing RoPE source, or BNRV source. |
 | Decision | **Included.** It is not a selected-model RoPE implementation or equivalence claim. |
 
+## SA-019 — clean-room K/V cache subset
+
+| Field | Record |
+|---|---|
+| Candidate | `docs/clean-room-kv-cache-contract.md`, `include/cleanroom_kv_cache.h`, `src/cleanroom_kv_cache.c`, `tests/host/test_cleanroom_kv_cache.c`, `Makefile` |
+| Classification | New repository-authored synthetic K/V state contract, component, and host test. |
+| Inputs and exclusions | Contains no artifact layout, model cache payload, fixture, existing cache source, or BNRV source. |
+| Decision | **Included.** It is synthetic state infrastructure only. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;
