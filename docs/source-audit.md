@@ -227,6 +227,15 @@ is not cured by this result.
 | Inputs and exclusions | Composes only public synthetic component contracts. It has no artifact layout, weight, fixture, existing model core, or BNRV source. |
 | Decision | **Included as documentation.** It does not clear a Transformer-layer implementation or selected-artifact compatibility. |
 
+## SA-021 — clean-room Q/K/V attention path
+
+| Field | Record |
+|---|---|
+| Candidate | `docs/clean-room-q20-qkv-attention-contract.md`, `include/cleanroom_q20_qkv_attention.h`, `src/cleanroom_q20_qkv_attention.c`, `tests/host/test_cleanroom_q20_qkv_attention.c`, `Makefile` |
+| Classification | New repository-authored synthetic composition component and host test. |
+| Inputs and exclusions | Composes only included dense projection, K/V cache, and synthetic attention APIs; no model weight, artifact layout, fixture, existing model core, or BNRV source. |
+| Decision | **Included.** It is not a complete transactional Transformer layer or selected-workload inference. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;
