@@ -57,10 +57,16 @@ host test do not need a model artifact or fixture:
 
 ```sh
 make test-q20
+make test-synthetic-model
+make test-q20-rv32
 ```
 
-A passing result checks only the published Q20 contract. It is not a
-reproduction of the selected U1 workload or evidence of historical
+The third command cross-compiles the Q20 synthetic check for `rv32i`/`ilp32`
+and runs it on QEMU `virt`; it needs `riscv64-unknown-elf-gcc` and
+`qemu-system-riscv32`. The second command checks the clean-room API's synthetic state machine:
+initialization, reset, invalid token, capacity, and failure-atomicity
+behavior. Neither command performs Transformer inference. A passing result is
+not a reproduction of the selected U1 workload or evidence of historical
 `baseline_q20` equivalence.
 
 ## Licensing

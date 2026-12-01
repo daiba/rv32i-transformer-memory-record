@@ -105,11 +105,21 @@ is not cured by this result.
 
 | Field | Record |
 |---|---|
-| Candidate | `include/cleanroom_q20.h`, `src/cleanroom_q20.c`, `tests/host/test_cleanroom_q20.c`, `Makefile` |
-| Classification | New repository-authored Q20 reference implementation, synthetic host test, and minimal build entry. |
-| Inputs and exclusions | Implemented from `docs/clean-room-q20-primitive-contract.md`. It contains no model artifact, artifact layout, fixture, prediction, copied numerical primitive, or third-party source. |
-| Dependencies | C11 implementation with standard headers only; the test uses the host C compiler. No generated LUT is required. The use of `int64_t` is explicit and any future RV32I build must audit resulting helper/runtime dependencies. |
+| Candidate | `include/cleanroom_q20.h`, `src/cleanroom_q20.c`, `tests/host/test_cleanroom_q20.c`, `tests/rv32/start.S`, `tests/rv32/linker.ld`, `tests/rv32/test_cleanroom_q20.c`, `Makefile` |
+| Classification | New repository-authored Q20 reference implementation, synthetic host/RV32I-QEMU tests, and minimal build entry. |
+| Inputs and exclusions | Implemented from `docs/clean-room-q20-primitive-contract.md` and documented QEMU `virt` test-device behavior. It contains no model artifact, artifact layout, fixture, prediction, copied numerical primitive, or third-party source. |
+| Dependencies | C11 implementation with standard headers only; host test uses the host C compiler. The RV32I test requires `riscv64-unknown-elf-gcc`, `qemu-system-riscv32`, and locally links the toolchain's `libgcc` because the explicit `int64_t` arithmetic may require helpers. No generated LUT is required; toolchain runtime/build outputs are not included. |
 | Decision | **Included.** It validates only `cr_q20_v1`; it makes no historical `baseline_q20` equivalence or selected-workload claim. |
+
+## SA-009 — clean-room synthetic state-machine subset
+
+| Field | Record |
+|---|---|
+| Candidate | `include/cleanroom_synthetic_model.h`, `src/cleanroom_synthetic_model.c`, `tests/host/test_cleanroom_synthetic_model.c` |
+| Classification | New repository-authored synthetic model-view/state-machine implementation and host test. |
+| Inputs and exclusions | Implemented from the public clean-room API/state contract. It uses no artifact layout, weights, model forward traversal, fixture, prediction, existing model core, or BNRV source. |
+| Behavior boundary | It fills synthetic K/V-sized state deterministically to test initialization, reset, direct-token range rejection, capacity 16, and failure atomicity. It is not a Transformer implementation and does not execute a model artifact. |
+| Decision | **Included.** This subset is public contract-test infrastructure only; it makes no selected-workload output or resource claim. |
 
 ## Repository-history limitation
 
