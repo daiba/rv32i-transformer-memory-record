@@ -9,6 +9,7 @@ RISCV_CFLAGS := -std=c11 -Wall -Wextra -Werror -pedantic -march=rv32i -mabi=ilp3
 BUILD_DIR := build
 GENERATED_DIR := $(BUILD_DIR)/generated
 SILU_LUT_HEADER := $(GENERATED_DIR)/silu_lut_q20.h
+SOFTMAX_LUT_HEADER := $(GENERATED_DIR)/softmax_exp_lut_q20.h
 Q20_TEST := $(BUILD_DIR)/test_cleanroom_q20
 SYNTHETIC_MODEL_TEST := $(BUILD_DIR)/test_cleanroom_synthetic_model
 STATIC_MODEL_VIEW_TEST := $(BUILD_DIR)/test_cleanroom_static_model_view
@@ -16,13 +17,15 @@ Q20_DENSE_PROJECTION_TEST := $(BUILD_DIR)/test_cleanroom_q20_dense_projection
 Q20_RMSNORM_TEST := $(BUILD_DIR)/test_cleanroom_q20_rmsnorm
 Q20_SILU_TEST := $(BUILD_DIR)/test_cleanroom_q20_silu
 Q20_FFN_TEST := $(BUILD_DIR)/test_cleanroom_q20_ffn
+Q20_SOFTMAX_TEST := $(BUILD_DIR)/test_cleanroom_q20_softmax
 RV32_Q20_TEST := $(BUILD_DIR)/test_cleanroom_q20_rv32.elf
 RV32_Q20_DENSE_PROJECTION_TEST := $(BUILD_DIR)/test_cleanroom_q20_dense_projection_rv32.elf
 RV32_SYNTHETIC_MODEL_TEST := $(BUILD_DIR)/test_cleanroom_synthetic_model_rv32.elf
 
-.PHONY: generate-silu-lut test-q20 test-synthetic-model test-static-model-view test-q20-dense-projection test-q20-rmsnorm test-q20-silu test-q20-ffn test-q20-rv32 test-q20-dense-projection-rv32 test-synthetic-model-rv32
+.PHONY: generate-silu-lut generate-softmax-lut test-q20 test-synthetic-model test-static-model-view test-q20-dense-projection test-q20-rmsnorm test-q20-silu test-q20-ffn test-q20-softmax test-q20-rv32 test-q20-dense-projection-rv32 test-synthetic-model-rv32
 
 generate-silu-lut: $(SILU_LUT_HEADER)
+generate-softmax-lut: $(SOFTMAX_LUT_HEADER)
 
 test-q20: $(Q20_TEST)
 	$(Q20_TEST)
@@ -44,6 +47,9 @@ test-q20-silu: $(Q20_SILU_TEST)
 
 test-q20-ffn: $(Q20_FFN_TEST)
 	$(Q20_FFN_TEST)
+
+test-q20-softmax: $(Q20_SOFTMAX_TEST)
+	$(Q20_SOFTMAX_TEST)
 
 test-q20-rv32: $(RV32_Q20_TEST)
 	$(QEMU_RISCV32) -machine virt -nographic -bios none -kernel $(RV32_Q20_TEST)
@@ -74,6 +80,12 @@ $(Q20_SILU_TEST): src/cleanroom_q20_silu.c include/cleanroom_q20_silu.h tests/ho
 
 $(Q20_FFN_TEST): src/cleanroom_q20_ffn.c include/cleanroom_q20_ffn.h src/cleanroom_q20_dense_projection.c include/cleanroom_q20_dense_projection.h src/cleanroom_q20_silu.c include/cleanroom_q20_silu.h tests/host/test_cleanroom_q20_ffn.c $(SILU_LUT_HEADER) | $(BUILD_DIR)
 	$(CC) $(CPPFLAGS) -I$(GENERATED_DIR) $(CFLAGS) src/cleanroom_q20_dense_projection.c src/cleanroom_q20_silu.c src/cleanroom_q20_ffn.c tests/host/test_cleanroom_q20_ffn.c -o $@
+
+$(Q20_SOFTMAX_TEST): src/cleanroom_q20_softmax.c include/cleanroom_q20_softmax.h tests/host/test_cleanroom_q20_softmax.c $(SOFTMAX_LUT_HEADER) | $(BUILD_DIR)
+	$(CC) $(CPPFLAGS) -I$(GENERATED_DIR) $(CFLAGS) src/cleanroom_q20_softmax.c tests/host/test_cleanroom_q20_softmax.c -o $@
+
+$(SOFTMAX_LUT_HEADER): scripts/generate-softmax-exp-lut-q20.py | $(GENERATED_DIR)
+	$(PYTHON) scripts/generate-softmax-exp-lut-q20.py --output $@
 
 $(SILU_LUT_HEADER): scripts/generate-silu-lut-q20.py | $(GENERATED_DIR)
 	$(PYTHON) scripts/generate-silu-lut-q20.py --output $@

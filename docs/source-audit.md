@@ -180,6 +180,16 @@ is not cured by this result.
 | Behavior boundary | Supports the `cr_q20_ffn_v1` synthetic profile only. Its workspace/output transaction rule does not establish selected-model behavior or resource accounting. |
 | Decision | **Included.** It is clean-room composition infrastructure, not selected-workload inference evidence. |
 
+## SA-016 — clean-room Q20 softmax subset
+
+| Field | Record |
+|---|---|
+| Candidate | `scripts/generate-softmax-exp-lut-q20.py`, `docs/clean-room-q20-softmax-contract.md`, `include/cleanroom_q20_softmax.h`, `src/cleanroom_q20_softmax.c`, `tests/host/test_cleanroom_q20_softmax.c`, `Makefile` |
+| Classification | New repository-authored exp-LUT generator, synthetic softmax contract/component, host test, and local-generation build rule. |
+| Inputs and exclusions | Contains no committed LUT, artifact, fixture, prediction, existing softmax source, or BNRV source. |
+| Behavior boundary | The local Python/libm LUT output is not claimed exact-byte portable. This is a synthetic stable softmax profile, not `baseline_q20` or selected-artifact equivalence. |
+| Decision | **Included.** Generated output remains excluded from Git. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;
