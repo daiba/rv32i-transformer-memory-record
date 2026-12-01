@@ -281,6 +281,15 @@ is not cured by this result.
 | Inputs and exclusions | Derived only from public synthetic component contracts; no artifact, tokenizer, fixture, existing model core, or BNRV source. |
 | Decision | **Included as documentation.** Does not clear a selected-artifact runner. |
 
+## SA-027 — clean-room Q20 embedding subset
+
+| Field | Record |
+|---|---|
+| Candidate | `docs/clean-room-q20-embedding-contract.md`, `include/cleanroom_q20_embedding.h`, `src/cleanroom_q20_embedding.c`, `tests/host/test_cleanroom_q20_embedding.c`, `Makefile` |
+| Classification | New repository-authored typed Q20 embedding lookup and host test. |
+| Inputs and exclusions | No tokenizer, artifact-derived embedding, fixture, existing model core, or BNRV source. |
+| Decision | **Included.** Synthetic runner infrastructure only. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;
