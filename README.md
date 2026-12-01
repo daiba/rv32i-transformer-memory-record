@@ -44,8 +44,10 @@ right to obtain or redistribute it.
 
 See [claims and scope](docs/claims-and-scope.md), the
 [publication inventory](docs/provenance-inventory.md), the
-[file-level source audit](docs/source-audit.md), and the
-[artifact-free reproduction tiers](docs/reproduction-tiers.md).
+[file-level source audit](docs/source-audit.md), the
+[artifact-free reproduction tiers](docs/reproduction-tiers.md), the local
+[SiLU LUT specification](docs/silu-lut-q20-specification.md), and the
+[clean-room model-core contract](docs/clean-room-model-core-contract.md).
 
 ## Licensing
 

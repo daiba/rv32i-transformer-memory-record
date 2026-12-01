@@ -89,6 +89,17 @@ is not cured by this result.
 | `tests/host/phase7_softmax_vectors.py` | Standalone 7-line Python standard-library generator. Its exact bytes occur in `01_project` revision `f9033c40ccbf774fd064e553fac6343133718b87`; observed history names the project author only. No matching LUT generator was found in BNRV. It deterministically renders `softmax_lut_q20.h` from the stated Q20 `exp` formula. | **Eligible, not included.** The generated header remains excluded; a future public build may generate it locally from an audited copy or a clean standalone replacement. |
 | `tests/host/phase8_ffn_vectors.py` | Exact bytes occur in `01_project`; its path history begins at `ed6b413e8ad4552a604110b01349cde20e7efa00` and includes `05972708343a7ebc1688c4219843401da6bc94de`. No matching BNRV generator was found. It renders both the SiLU LUT and excluded JSON/C golden fixtures, and imports `phase5_rmsnorm_vectors.py`, which has not yet been audited. | **Pending. Do not copy.** Prefer an independently small SiLU-only generator over publishing this mixed LUT/fixture generator. |
 | `tests/vectors/softmax_lut_q20.h`, `tests/vectors/silu_lut_q20.h` | Marked generated in their headers and reproducible from the associated generators. They are lookup-data outputs, not authored hand-maintained source. | **Excluded.** Do not commit them; do not treat a deterministic hash as a redistribution right. |
+| `scripts/generate-silu-lut-q20.py` | New repository-authored, standalone Python standard-library generator. It was designed from the published mathematical specification, emits only a local ignored C header, and neither reads nor emits fixtures, predictions, artifacts, or restricted inputs. | **Included.** Its generated output remains excluded from Git. The specification deliberately makes no cross-runtime exact-byte portability claim. |
+
+## SA-007 — clean-room model-core contract
+
+| Field | Record |
+|---|---|
+| Candidate | `docs/clean-room-model-core-contract.md` |
+| Classification | Repository-authored design/documentation contract, created in this repository; it contains no implementation source or artifact layout. |
+| Inputs and exclusions | Derived only from the already public workload/accounting boundary. It does not reproduce the pending `src/model.c` / `include/model.h`, generated fixture values, artifact bytes, or BNRV source. |
+| Transformation proposed | None. A future implementation must be independently authored from this contract and independently audited. |
+| Decision | **Included as documentation.** This decision does not clear any model-core implementation. |
 
 ## Repository-history limitation
 
