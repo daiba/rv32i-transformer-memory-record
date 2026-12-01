@@ -8,16 +8,20 @@ RISCV_CFLAGS := -std=c11 -Wall -Wextra -Werror -pedantic -march=rv32i -mabi=ilp3
 BUILD_DIR := build
 Q20_TEST := $(BUILD_DIR)/test_cleanroom_q20
 SYNTHETIC_MODEL_TEST := $(BUILD_DIR)/test_cleanroom_synthetic_model
+STATIC_MODEL_VIEW_TEST := $(BUILD_DIR)/test_cleanroom_static_model_view
 RV32_Q20_TEST := $(BUILD_DIR)/test_cleanroom_q20_rv32.elf
 RV32_SYNTHETIC_MODEL_TEST := $(BUILD_DIR)/test_cleanroom_synthetic_model_rv32.elf
 
-.PHONY: test-q20 test-synthetic-model test-q20-rv32 test-synthetic-model-rv32
+.PHONY: test-q20 test-synthetic-model test-static-model-view test-q20-rv32 test-synthetic-model-rv32
 
 test-q20: $(Q20_TEST)
 	$(Q20_TEST)
 
 test-synthetic-model: $(SYNTHETIC_MODEL_TEST)
 	$(SYNTHETIC_MODEL_TEST)
+
+test-static-model-view: $(STATIC_MODEL_VIEW_TEST)
+	$(STATIC_MODEL_VIEW_TEST)
 
 test-q20-rv32: $(RV32_Q20_TEST)
 	$(QEMU_RISCV32) -machine virt -nographic -bios none -kernel $(RV32_Q20_TEST)
@@ -30,6 +34,9 @@ $(Q20_TEST): src/cleanroom_q20.c include/cleanroom_q20.h tests/host/test_cleanro
 
 $(SYNTHETIC_MODEL_TEST): src/cleanroom_synthetic_model.c include/cleanroom_synthetic_model.h tests/host/test_cleanroom_synthetic_model.c | $(BUILD_DIR)
 	$(CC) $(CPPFLAGS) $(CFLAGS) src/cleanroom_synthetic_model.c tests/host/test_cleanroom_synthetic_model.c -o $@
+
+$(STATIC_MODEL_VIEW_TEST): src/cleanroom_static_model_view.c include/cleanroom_static_model_view.h tests/host/test_cleanroom_static_model_view.c | $(BUILD_DIR)
+	$(CC) $(CPPFLAGS) $(CFLAGS) src/cleanroom_static_model_view.c tests/host/test_cleanroom_static_model_view.c -o $@
 
 $(RV32_Q20_TEST): src/cleanroom_q20.c include/cleanroom_q20.h tests/rv32/start.S tests/rv32/linker.ld tests/rv32/test_cleanroom_q20.c | $(BUILD_DIR)
 	$(RISCV_CC) $(CPPFLAGS) $(RISCV_CFLAGS) -Wl,-T,tests/rv32/linker.ld -Wl,--gc-sections tests/rv32/start.S src/cleanroom_q20.c tests/rv32/test_cleanroom_q20.c -lgcc -o $@

@@ -130,6 +130,16 @@ is not cured by this result.
 | Inputs and exclusions | Derived from the already public trusted-static-view, context-16, and K/V accounting boundary. It specifies semantic tensor roles and validated typed pointers, but contains no BNQ1 layout, offset, artifact byte, tensor payload, fixture, internal model-core source, or BNRV source. |
 | Decision | **Included as documentation.** It does not clear a constructor, parser, projection encoding, or Transformer forward implementation. |
 
+## SA-011 — clean-room typed static-view validator
+
+| Field | Record |
+|---|---|
+| Candidate | `include/cleanroom_static_model_view.h`, `src/cleanroom_static_model_view.c`, `tests/host/test_cleanroom_static_model_view.c`, `Makefile` |
+| Classification | New repository-authored typed-view validator and synthetic host test. |
+| Inputs and exclusions | Implemented from the public static model-view contract. It validates dimensions, typed tensor descriptors, Q20-dense byte lengths, context capacity, and recognized profiles only. It contains no artifact constructor/parser, offsets, tensor payload, existing model core, fixture, or BNRV source. |
+| Behavior boundary | The sole accepted projection profile is the newly specified Q20-dense synthetic profile. This validator cannot validate or execute the selected ternary model artifact, and a successful synthetic validation makes no historical equivalence claim. |
+| Decision | **Included.** It is clean-room contract infrastructure, not a Transformer forward implementation. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;

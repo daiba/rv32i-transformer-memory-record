@@ -59,11 +59,13 @@ host test do not need a model artifact or fixture:
 ```sh
 make test-q20
 make test-synthetic-model
+make test-static-model-view
 make test-q20-rv32
 make test-synthetic-model-rv32
 ```
 
-The last two commands cross-compile the synthetic checks for `rv32i`/`ilp32`
+`test-static-model-view` validates a small synthetic typed tensor view without
+an artifact. The last two commands cross-compile the synthetic checks for `rv32i`/`ilp32`
 and run them on QEMU `virt`; they need `riscv64-unknown-elf-gcc` and
 `qemu-system-riscv32`. The second command checks the clean-room API's synthetic state machine:
 initialization, reset, invalid token, capacity, and failure-atomicity
