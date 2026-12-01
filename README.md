@@ -59,10 +59,11 @@ host test do not need a model artifact or fixture:
 make test-q20
 make test-synthetic-model
 make test-q20-rv32
+make test-synthetic-model-rv32
 ```
 
-The third command cross-compiles the Q20 synthetic check for `rv32i`/`ilp32`
-and runs it on QEMU `virt`; it needs `riscv64-unknown-elf-gcc` and
+The last two commands cross-compile the synthetic checks for `rv32i`/`ilp32`
+and run them on QEMU `virt`; they need `riscv64-unknown-elf-gcc` and
 `qemu-system-riscv32`. The second command checks the clean-room API's synthetic state machine:
 initialization, reset, invalid token, capacity, and failure-atomicity
 behavior. Neither command performs Transformer inference. A passing result is

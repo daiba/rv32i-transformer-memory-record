@@ -115,8 +115,8 @@ is not cured by this result.
 
 | Field | Record |
 |---|---|
-| Candidate | `include/cleanroom_synthetic_model.h`, `src/cleanroom_synthetic_model.c`, `tests/host/test_cleanroom_synthetic_model.c` |
-| Classification | New repository-authored synthetic model-view/state-machine implementation and host test. |
+| Candidate | `include/cleanroom_synthetic_model.h`, `src/cleanroom_synthetic_model.c`, `tests/host/test_cleanroom_synthetic_model.c`, `tests/rv32/test_cleanroom_synthetic_model.c` |
+| Classification | New repository-authored synthetic model-view/state-machine implementation and host/RV32I-QEMU tests. |
 | Inputs and exclusions | Implemented from the public clean-room API/state contract. It uses no artifact layout, weights, model forward traversal, fixture, prediction, existing model core, or BNRV source. |
 | Behavior boundary | It fills synthetic K/V-sized state deterministically to test initialization, reset, direct-token range rejection, capacity 16, and failure atomicity. It is not a Transformer implementation and does not execute a model artifact. |
 | Decision | **Included.** This subset is public contract-test infrastructure only; it makes no selected-workload output or resource claim. |

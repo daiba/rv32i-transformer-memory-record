@@ -1,9 +1,17 @@
 #include "cleanroom_synthetic_model.h"
 
-#include <string.h>
-
 #define CR_VALUES_PER_POSITION \
     (CR_MODEL_KV_CACHE_WORDS / CR_MODEL_CONTEXT_CAPACITY)
+
+static void clear_bytes(void *destination, size_t count)
+{
+    unsigned char *cursor = destination;
+
+    while (count != 0) {
+        *cursor++ = 0;
+        count--;
+    }
+}
 
 static int state_is_valid(const cr_synthetic_model_state *state)
 {
@@ -22,7 +30,7 @@ cr_model_status cr_synthetic_model_state_init(
         return CR_MODEL_INVALID_ARGUMENT;
     }
 
-    memset(state, 0, sizeof(*state));
+    clear_bytes(state, sizeof(*state));
     if (view == 0 || kv_cache == 0 ||
         kv_cache_words != CR_MODEL_KV_CACHE_WORDS || view->token_limit == 0) {
         return CR_MODEL_INVALID_ARGUMENT;
@@ -44,7 +52,8 @@ void cr_synthetic_model_state_reset(cr_synthetic_model_state *state)
     if (!state_is_valid(state)) {
         return;
     }
-    memset(state->kv_cache, 0, state->kv_cache_words * sizeof(*state->kv_cache));
+    clear_bytes(state->kv_cache,
+                state->kv_cache_words * sizeof(*state->kv_cache));
     state->accepted_positions = 0;
 }
 
