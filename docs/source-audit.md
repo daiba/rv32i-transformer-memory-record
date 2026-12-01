@@ -121,6 +121,15 @@ is not cured by this result.
 | Behavior boundary | It fills synthetic K/V-sized state deterministically to test initialization, reset, direct-token range rejection, capacity 16, and failure atomicity. It is not a Transformer implementation and does not execute a model artifact. |
 | Decision | **Included.** This subset is public contract-test infrastructure only; it makes no selected-workload output or resource claim. |
 
+## SA-010 — clean-room static model-view contract
+
+| Field | Record |
+|---|---|
+| Candidate | `docs/clean-room-static-model-view-contract.md` |
+| Classification | Repository-authored design/documentation contract for a typed immutable model view. |
+| Inputs and exclusions | Derived from the already public trusted-static-view, context-16, and K/V accounting boundary. It specifies semantic tensor roles and validated typed pointers, but contains no BNQ1 layout, offset, artifact byte, tensor payload, fixture, internal model-core source, or BNRV source. |
+| Decision | **Included as documentation.** It does not clear a constructor, parser, projection encoding, or Transformer forward implementation. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;

@@ -48,7 +48,8 @@ See [claims and scope](docs/claims-and-scope.md), the
 [artifact-free reproduction tiers](docs/reproduction-tiers.md), the local
 [SiLU LUT specification](docs/silu-lut-q20-specification.md), the
 [clean-room Q20 primitive contract](docs/clean-room-q20-primitive-contract.md),
-and the [clean-room model-core/API contracts](docs/clean-room-model-core-contract.md).
+the [clean-room model-core/API contracts](docs/clean-room-model-core-contract.md),
+and the [clean-room static model-view contract](docs/clean-room-static-model-view-contract.md).
 
 ## Public synthetic Q20 check
 
