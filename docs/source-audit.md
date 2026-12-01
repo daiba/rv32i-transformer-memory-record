@@ -95,9 +95,9 @@ is not cured by this result.
 
 | Field | Record |
 |---|---|
-| Candidate | `docs/clean-room-model-core-contract.md` |
-| Classification | Repository-authored design/documentation contract, created in this repository; it contains no implementation source or artifact layout. |
-| Inputs and exclusions | Derived only from the already public workload/accounting boundary. It does not reproduce the pending `src/model.c` / `include/model.h`, generated fixture values, artifact bytes, or BNRV source. |
+| Candidate | `docs/clean-room-model-core-contract.md`, `docs/clean-room-q20-primitive-contract.md`, `docs/clean-room-model-core-api.md` |
+| Classification | Repository-authored design/documentation contracts, created in this repository; they contain no implementation source or artifact layout. |
+| Inputs and exclusions | Derived only from the already public workload/accounting boundary and standalone mathematical definitions. They do not reproduce the pending `src/model.c` / `include/model.h`, generated fixture values, artifact bytes, or BNRV source. |
 | Transformation proposed | None. A future implementation must be independently authored from this contract and independently audited. |
 | Decision | **Included as documentation.** This decision does not clear any model-core implementation. |
 

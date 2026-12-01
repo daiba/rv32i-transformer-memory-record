@@ -46,8 +46,9 @@ See [claims and scope](docs/claims-and-scope.md), the
 [publication inventory](docs/provenance-inventory.md), the
 [file-level source audit](docs/source-audit.md), the
 [artifact-free reproduction tiers](docs/reproduction-tiers.md), the local
-[SiLU LUT specification](docs/silu-lut-q20-specification.md), and the
-[clean-room model-core contract](docs/clean-room-model-core-contract.md).
+[SiLU LUT specification](docs/silu-lut-q20-specification.md), the
+[clean-room Q20 primitive contract](docs/clean-room-q20-primitive-contract.md),
+and the [clean-room model-core/API contracts](docs/clean-room-model-core-contract.md).
 
 ## Licensing
 
