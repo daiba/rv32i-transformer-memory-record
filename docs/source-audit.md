@@ -254,6 +254,15 @@ is not cured by this result.
 | Inputs and exclusions | Composes included synthetic components only; no artifact, model weight, fixture, existing model core, or BNRV source. |
 | Decision | **Included.** Not a complete Transformer layer or selected-workload evidence. |
 
+## SA-024 — clean-room Q20 FFN-block subset
+
+| Field | Record |
+|---|---|
+| Candidate | `docs/clean-room-q20-ffn-block-contract.md`, `include/cleanroom_q20_ffn_block.h`, `src/cleanroom_q20_ffn_block.c`, `tests/host/test_cleanroom_q20_ffn_block.c`, `Makefile` |
+| Classification | New repository-authored synthetic RMSNorm/FFN/residual composition and host test. |
+| Inputs and exclusions | Composes included synthetic components only; no model scale/weight, artifact, fixture, existing model core, or BNRV source. |
+| Decision | **Included.** Not selected-workload evidence. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;
