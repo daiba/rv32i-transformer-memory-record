@@ -160,6 +160,16 @@ is not cured by this result.
 | Behavior boundary | Supports the explicit `cr_q20_rmsnorm_v1` input/scale range and a 4,096-element maximum to keep its signed-64-bit accumulator safe. It does not claim `baseline_q20` or selected-artifact equivalence. |
 | Decision | **Included.** It is a clean-room numerical component, not selected-workload inference evidence. |
 
+## SA-014 — clean-room Q20 SiLU activation subset
+
+| Field | Record |
+|---|---|
+| Candidate | `docs/clean-room-q20-silu-activation-contract.md`, `include/cleanroom_q20_silu.h`, `src/cleanroom_q20_silu.c`, `tests/host/test_cleanroom_q20_silu.c`, `Makefile` |
+| Classification | New repository-authored SiLU lookup contract, activation component, synthetic host test, and local-generation build rule. |
+| Inputs and exclusions | The component consumes only the local ignored output of the included authored generator. It contains no committed LUT header, model artifact, fixture, prediction, existing activation source, or BNRV source. |
+| Behavior boundary | The generator's Python/libm output is not claimed to be exact-byte portable across runtimes. The component validates lookup/clamping against whichever local table was generated; it does not claim selected-artifact equivalence. |
+| Decision | **Included.** The generated LUT header remains excluded from Git. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;
