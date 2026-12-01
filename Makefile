@@ -18,11 +18,12 @@ Q20_RMSNORM_TEST := $(BUILD_DIR)/test_cleanroom_q20_rmsnorm
 Q20_SILU_TEST := $(BUILD_DIR)/test_cleanroom_q20_silu
 Q20_FFN_TEST := $(BUILD_DIR)/test_cleanroom_q20_ffn
 Q20_SOFTMAX_TEST := $(BUILD_DIR)/test_cleanroom_q20_softmax
+Q20_ATTENTION_TEST := $(BUILD_DIR)/test_cleanroom_q20_causal_attention
 RV32_Q20_TEST := $(BUILD_DIR)/test_cleanroom_q20_rv32.elf
 RV32_Q20_DENSE_PROJECTION_TEST := $(BUILD_DIR)/test_cleanroom_q20_dense_projection_rv32.elf
 RV32_SYNTHETIC_MODEL_TEST := $(BUILD_DIR)/test_cleanroom_synthetic_model_rv32.elf
 
-.PHONY: generate-silu-lut generate-softmax-lut test-q20 test-synthetic-model test-static-model-view test-q20-dense-projection test-q20-rmsnorm test-q20-silu test-q20-ffn test-q20-softmax test-q20-rv32 test-q20-dense-projection-rv32 test-synthetic-model-rv32
+.PHONY: generate-silu-lut generate-softmax-lut test-q20 test-synthetic-model test-static-model-view test-q20-dense-projection test-q20-rmsnorm test-q20-silu test-q20-ffn test-q20-softmax test-q20-causal-attention test-q20-rv32 test-q20-dense-projection-rv32 test-synthetic-model-rv32
 
 generate-silu-lut: $(SILU_LUT_HEADER)
 generate-softmax-lut: $(SOFTMAX_LUT_HEADER)
@@ -50,6 +51,9 @@ test-q20-ffn: $(Q20_FFN_TEST)
 
 test-q20-softmax: $(Q20_SOFTMAX_TEST)
 	$(Q20_SOFTMAX_TEST)
+
+test-q20-causal-attention: $(Q20_ATTENTION_TEST)
+	$(Q20_ATTENTION_TEST)
 
 test-q20-rv32: $(RV32_Q20_TEST)
 	$(QEMU_RISCV32) -machine virt -nographic -bios none -kernel $(RV32_Q20_TEST)
@@ -83,6 +87,9 @@ $(Q20_FFN_TEST): src/cleanroom_q20_ffn.c include/cleanroom_q20_ffn.h src/cleanro
 
 $(Q20_SOFTMAX_TEST): src/cleanroom_q20_softmax.c include/cleanroom_q20_softmax.h tests/host/test_cleanroom_q20_softmax.c $(SOFTMAX_LUT_HEADER) | $(BUILD_DIR)
 	$(CC) $(CPPFLAGS) -I$(GENERATED_DIR) $(CFLAGS) src/cleanroom_q20_softmax.c tests/host/test_cleanroom_q20_softmax.c -o $@
+
+$(Q20_ATTENTION_TEST): src/cleanroom_q20_causal_attention.c include/cleanroom_q20_causal_attention.h src/cleanroom_q20_softmax.c include/cleanroom_q20_softmax.h tests/host/test_cleanroom_q20_causal_attention.c $(SOFTMAX_LUT_HEADER) | $(BUILD_DIR)
+	$(CC) $(CPPFLAGS) -I$(GENERATED_DIR) $(CFLAGS) src/cleanroom_q20_softmax.c src/cleanroom_q20_causal_attention.c tests/host/test_cleanroom_q20_causal_attention.c -o $@
 
 $(SOFTMAX_LUT_HEADER): scripts/generate-softmax-exp-lut-q20.py | $(GENERATED_DIR)
 	$(PYTHON) scripts/generate-softmax-exp-lut-q20.py --output $@

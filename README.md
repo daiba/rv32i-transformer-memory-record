@@ -65,6 +65,7 @@ make test-q20-rmsnorm
 make test-q20-silu
 make test-q20-ffn
 make test-q20-softmax
+make test-q20-causal-attention
 make test-q20-rv32
 make test-q20-dense-projection-rv32
 make test-synthetic-model-rv32
@@ -76,7 +77,7 @@ Q20-dense synthetic profile; it is not the selected ternary projection
 encoding. `test-q20-rmsnorm` validates a separately specified synthetic
 integer RMSNorm profile. `test-q20-silu` locally generates an ignored SiLU
 LUT header before validating the specified lookup rule. `test-q20-ffn` composes
-only the synthetic Q20-dense and SiLU components. `test-q20-softmax` locally generates its ignored exp LUT. The last three commands cross-compile the synthetic checks for `rv32i`/`ilp32`
+only the synthetic Q20-dense and SiLU components. `test-q20-softmax` locally generates its ignored exp LUT. `test-q20-causal-attention` validates a synthetic no-RoPE causal attention component. The last three commands cross-compile the synthetic checks for `rv32i`/`ilp32`
 and run them on QEMU `virt`; they need `riscv64-unknown-elf-gcc` and
 `qemu-system-riscv32`. The second command checks the clean-room API's synthetic state machine:
 initialization, reset, invalid token, capacity, and failure-atomicity

@@ -190,6 +190,16 @@ is not cured by this result.
 | Behavior boundary | The local Python/libm LUT output is not claimed exact-byte portable. This is a synthetic stable softmax profile, not `baseline_q20` or selected-artifact equivalence. |
 | Decision | **Included.** Generated output remains excluded from Git. |
 
+## SA-017 — clean-room Q20 causal-attention subset
+
+| Field | Record |
+|---|---|
+| Candidate | `docs/clean-room-q20-causal-attention-contract.md`, `include/cleanroom_q20_causal_attention.h`, `src/cleanroom_q20_causal_attention.c`, `tests/host/test_cleanroom_q20_causal_attention.c`, `Makefile` |
+| Classification | New repository-authored synthetic causal-attention component and host test. |
+| Inputs and exclusions | Composes only the included synthetic Q20 softmax. It contains no RoPE, model projection, K/V artifact layout, fixture, prediction, existing attention source, or BNRV source. |
+| Behavior boundary | Supports no-RoPE contiguous K/V state with at most 16 positions and 4,096 dimensions. It is not selected-workload attention or artifact-equivalence evidence. |
+| Decision | **Included.** It is clean-room synthetic infrastructure only. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;
