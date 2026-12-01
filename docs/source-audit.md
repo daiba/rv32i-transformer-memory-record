@@ -245,6 +245,15 @@ is not cured by this result.
 | Inputs and exclusions | Composes only included Q20-dense projection; no model weight, artifact layout, fixture, existing residual source, or BNRV source. |
 | Decision | **Included.** It is not selected-workload inference evidence. |
 
+## SA-023 — clean-room Q20 attention-block subset
+
+| Field | Record |
+|---|---|
+| Candidate | `docs/clean-room-q20-attention-block-contract.md`, `include/cleanroom_q20_attention_block.h`, `src/cleanroom_q20_attention_block.c`, `tests/host/test_cleanroom_q20_attention_block.c`, `Makefile` |
+| Classification | New repository-authored synthetic attention-block composition and host test. |
+| Inputs and exclusions | Composes included synthetic components only; no artifact, model weight, fixture, existing model core, or BNRV source. |
+| Decision | **Included.** Not a complete Transformer layer or selected-workload evidence. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;
