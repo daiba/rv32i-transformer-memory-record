@@ -29,8 +29,9 @@ LAYER_TEST := $(BUILD_DIR)/test_cleanroom_q20_layer
 RV32_Q20_TEST := $(BUILD_DIR)/test_cleanroom_q20_rv32.elf
 RV32_Q20_DENSE_PROJECTION_TEST := $(BUILD_DIR)/test_cleanroom_q20_dense_projection_rv32.elf
 RV32_SYNTHETIC_MODEL_TEST := $(BUILD_DIR)/test_cleanroom_synthetic_model_rv32.elf
+RV32_LAYER_TEST := $(BUILD_DIR)/test_cleanroom_q20_layer_rv32.elf
 
-.PHONY: generate-silu-lut generate-softmax-lut test-q20 test-synthetic-model test-static-model-view test-q20-dense-projection test-q20-rmsnorm test-q20-silu test-q20-ffn test-q20-softmax test-q20-causal-attention test-q20-rotary test-kv-cache test-q20-qkv-attention test-q20-residual test-q20-attention-block test-q20-ffn-block test-q20-layer test-q20-rv32 test-q20-dense-projection-rv32 test-synthetic-model-rv32
+.PHONY: generate-silu-lut generate-softmax-lut test-q20 test-synthetic-model test-static-model-view test-q20-dense-projection test-q20-rmsnorm test-q20-silu test-q20-ffn test-q20-softmax test-q20-causal-attention test-q20-rotary test-kv-cache test-q20-qkv-attention test-q20-residual test-q20-attention-block test-q20-ffn-block test-q20-layer test-q20-rv32 test-q20-dense-projection-rv32 test-synthetic-model-rv32 test-q20-layer-rv32
 
 generate-silu-lut: $(SILU_LUT_HEADER)
 generate-softmax-lut: $(SOFTMAX_LUT_HEADER)
@@ -91,6 +92,9 @@ test-q20-dense-projection-rv32: $(RV32_Q20_DENSE_PROJECTION_TEST)
 
 test-synthetic-model-rv32: $(RV32_SYNTHETIC_MODEL_TEST)
 	$(QEMU_RISCV32) -machine virt -nographic -bios none -kernel $(RV32_SYNTHETIC_MODEL_TEST)
+
+test-q20-layer-rv32: $(RV32_LAYER_TEST)
+	$(QEMU_RISCV32) -machine virt -nographic -bios none -kernel $(RV32_LAYER_TEST)
 
 $(Q20_TEST): src/cleanroom_q20.c include/cleanroom_q20.h tests/host/test_cleanroom_q20.c | $(BUILD_DIR)
 	$(CC) $(CPPFLAGS) $(CFLAGS) src/cleanroom_q20.c tests/host/test_cleanroom_q20.c -o $@
@@ -154,6 +158,9 @@ $(RV32_Q20_TEST): src/cleanroom_q20.c include/cleanroom_q20.h tests/rv32/start.S
 
 $(RV32_Q20_DENSE_PROJECTION_TEST): src/cleanroom_q20_dense_projection.c include/cleanroom_q20_dense_projection.h include/cleanroom_static_model_view.h tests/rv32/start.S tests/rv32/linker.ld tests/rv32/test_cleanroom_q20_dense_projection.c | $(BUILD_DIR)
 	$(RISCV_CC) $(CPPFLAGS) $(RISCV_CFLAGS) -Wl,-T,tests/rv32/linker.ld -Wl,--gc-sections tests/rv32/start.S src/cleanroom_q20_dense_projection.c tests/rv32/test_cleanroom_q20_dense_projection.c -lgcc -o $@
+
+$(RV32_LAYER_TEST): tests/rv32/start.S tests/rv32/linker.ld tests/rv32/test_cleanroom_q20_layer.c $(SILU_LUT_HEADER) $(SOFTMAX_LUT_HEADER) | $(BUILD_DIR)
+	$(RISCV_CC) $(CPPFLAGS) -I$(GENERATED_DIR) $(RISCV_CFLAGS) -Wl,-T,tests/rv32/linker.ld -Wl,--gc-sections tests/rv32/start.S src/cleanroom_kv_cache.c src/cleanroom_q20_softmax.c src/cleanroom_q20_causal_attention.c src/cleanroom_q20_dense_projection.c src/cleanroom_q20_qkv_attention.c src/cleanroom_q20_residual.c src/cleanroom_q20_attention_block.c src/cleanroom_q20_silu.c src/cleanroom_q20_ffn.c src/cleanroom_q20_rmsnorm.c src/cleanroom_q20_ffn_block.c src/cleanroom_q20_layer.c tests/rv32/test_cleanroom_q20_layer.c -lgcc -o $@
 
 $(RV32_SYNTHETIC_MODEL_TEST): src/cleanroom_synthetic_model.c include/cleanroom_synthetic_model.h tests/rv32/start.S tests/rv32/linker.ld tests/rv32/test_cleanroom_synthetic_model.c | $(BUILD_DIR)
 	$(RISCV_CC) $(CPPFLAGS) $(RISCV_CFLAGS) -Wl,-T,tests/rv32/linker.ld -Wl,--gc-sections tests/rv32/start.S src/cleanroom_synthetic_model.c tests/rv32/test_cleanroom_synthetic_model.c -lgcc -o $@
