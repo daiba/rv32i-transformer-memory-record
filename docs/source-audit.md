@@ -236,6 +236,15 @@ is not cured by this result.
 | Inputs and exclusions | Composes only included dense projection, K/V cache, and synthetic attention APIs; no model weight, artifact layout, fixture, existing model core, or BNRV source. |
 | Decision | **Included.** It is not a complete transactional Transformer layer or selected-workload inference. |
 
+## SA-022 — clean-room Q20 projection/residual subset
+
+| Field | Record |
+|---|---|
+| Candidate | `docs/clean-room-q20-residual-contract.md`, `include/cleanroom_q20_residual.h`, `src/cleanroom_q20_residual.c`, `tests/host/test_cleanroom_q20_residual.c`, `Makefile` |
+| Classification | New repository-authored synthetic projection/residual component and host test. |
+| Inputs and exclusions | Composes only included Q20-dense projection; no model weight, artifact layout, fixture, existing residual source, or BNRV source. |
+| Decision | **Included.** It is not selected-workload inference evidence. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;

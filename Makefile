@@ -22,11 +22,12 @@ Q20_ATTENTION_TEST := $(BUILD_DIR)/test_cleanroom_q20_causal_attention
 Q20_ROTARY_TEST := $(BUILD_DIR)/test_cleanroom_q20_rotary
 KV_CACHE_TEST := $(BUILD_DIR)/test_cleanroom_kv_cache
 QKV_ATTENTION_TEST := $(BUILD_DIR)/test_cleanroom_q20_qkv_attention
+RESIDUAL_TEST := $(BUILD_DIR)/test_cleanroom_q20_residual
 RV32_Q20_TEST := $(BUILD_DIR)/test_cleanroom_q20_rv32.elf
 RV32_Q20_DENSE_PROJECTION_TEST := $(BUILD_DIR)/test_cleanroom_q20_dense_projection_rv32.elf
 RV32_SYNTHETIC_MODEL_TEST := $(BUILD_DIR)/test_cleanroom_synthetic_model_rv32.elf
 
-.PHONY: generate-silu-lut generate-softmax-lut test-q20 test-synthetic-model test-static-model-view test-q20-dense-projection test-q20-rmsnorm test-q20-silu test-q20-ffn test-q20-softmax test-q20-causal-attention test-q20-rotary test-kv-cache test-q20-qkv-attention test-q20-rv32 test-q20-dense-projection-rv32 test-synthetic-model-rv32
+.PHONY: generate-silu-lut generate-softmax-lut test-q20 test-synthetic-model test-static-model-view test-q20-dense-projection test-q20-rmsnorm test-q20-silu test-q20-ffn test-q20-softmax test-q20-causal-attention test-q20-rotary test-kv-cache test-q20-qkv-attention test-q20-residual test-q20-rv32 test-q20-dense-projection-rv32 test-synthetic-model-rv32
 
 generate-silu-lut: $(SILU_LUT_HEADER)
 generate-softmax-lut: $(SOFTMAX_LUT_HEADER)
@@ -67,6 +68,9 @@ test-kv-cache: $(KV_CACHE_TEST)
 test-q20-qkv-attention: $(QKV_ATTENTION_TEST)
 	$(QKV_ATTENTION_TEST)
 
+test-q20-residual: $(RESIDUAL_TEST)
+	$(RESIDUAL_TEST)
+
 test-q20-rv32: $(RV32_Q20_TEST)
 	$(QEMU_RISCV32) -machine virt -nographic -bios none -kernel $(RV32_Q20_TEST)
 
@@ -99,6 +103,9 @@ $(Q20_FFN_TEST): src/cleanroom_q20_ffn.c include/cleanroom_q20_ffn.h src/cleanro
 
 $(Q20_SOFTMAX_TEST): src/cleanroom_q20_softmax.c include/cleanroom_q20_softmax.h tests/host/test_cleanroom_q20_softmax.c $(SOFTMAX_LUT_HEADER) | $(BUILD_DIR)
 	$(CC) $(CPPFLAGS) -I$(GENERATED_DIR) $(CFLAGS) src/cleanroom_q20_softmax.c tests/host/test_cleanroom_q20_softmax.c -o $@
+
+$(RESIDUAL_TEST): src/cleanroom_q20_residual.c include/cleanroom_q20_residual.h src/cleanroom_q20_dense_projection.c tests/host/test_cleanroom_q20_residual.c | $(BUILD_DIR)
+	$(CC) $(CPPFLAGS) $(CFLAGS) src/cleanroom_q20_dense_projection.c src/cleanroom_q20_residual.c tests/host/test_cleanroom_q20_residual.c -o $@
 
 $(QKV_ATTENTION_TEST): src/cleanroom_q20_qkv_attention.c include/cleanroom_q20_qkv_attention.h src/cleanroom_q20_dense_projection.c src/cleanroom_q20_causal_attention.c src/cleanroom_q20_softmax.c src/cleanroom_kv_cache.c tests/host/test_cleanroom_q20_qkv_attention.c $(SOFTMAX_LUT_HEADER) | $(BUILD_DIR)
 	$(CC) $(CPPFLAGS) -I$(GENERATED_DIR) $(CFLAGS) src/cleanroom_kv_cache.c src/cleanroom_q20_softmax.c src/cleanroom_q20_causal_attention.c src/cleanroom_q20_dense_projection.c src/cleanroom_q20_qkv_attention.c tests/host/test_cleanroom_q20_qkv_attention.c -o $@

@@ -70,6 +70,7 @@ make test-q20-causal-attention
 make test-q20-rotary
 make test-kv-cache
 make test-q20-qkv-attention
+make test-q20-residual
 make test-q20-rv32
 make test-q20-dense-projection-rv32
 make test-synthetic-model-rv32
