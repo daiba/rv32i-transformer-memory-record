@@ -50,7 +50,8 @@ See [claims and scope](docs/claims-and-scope.md), the
 [clean-room Q20 primitive contract](docs/clean-room-q20-primitive-contract.md),
 the [clean-room model-core/API contracts](docs/clean-room-model-core-contract.md),
 the [clean-room static model-view contract](docs/clean-room-static-model-view-contract.md),
-and the [synthetic Transformer-layer assembly contract](docs/clean-room-synthetic-transformer-layer-contract.md).
+the [synthetic Transformer-layer assembly contract](docs/clean-room-synthetic-transformer-layer-contract.md),
+and the [synthetic model-runner contract](docs/clean-room-synthetic-model-runner-contract.md).
 
 ## Public synthetic Q20 check
 

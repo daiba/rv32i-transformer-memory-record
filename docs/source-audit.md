@@ -272,6 +272,15 @@ is not cured by this result.
 | Inputs and exclusions | Composes included synthetic components only; no artifact, model weight, fixture, existing model core, or BNRV source. |
 | Decision | **Included.** Not selected-workload evidence. |
 
+## SA-026 — clean-room synthetic model-runner contract
+
+| Field | Record |
+|---|---|
+| Candidate | `docs/clean-room-synthetic-model-runner-contract.md` |
+| Classification | Repository-authored design contract. |
+| Inputs and exclusions | Derived only from public synthetic component contracts; no artifact, tokenizer, fixture, existing model core, or BNRV source. |
+| Decision | **Included as documentation.** Does not clear a selected-artifact runner. |
+
 ## Repository-history limitation
 
 `01_project` and `02_transformer-minimum` have separate Git root histories;
