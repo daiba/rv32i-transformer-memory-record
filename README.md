@@ -51,7 +51,8 @@ See [claims and scope](docs/claims-and-scope.md), the
 the [clean-room model-core/API contracts](docs/clean-room-model-core-contract.md),
 the [clean-room static model-view contract](docs/clean-room-static-model-view-contract.md),
 the [synthetic Transformer-layer assembly contract](docs/clean-room-synthetic-transformer-layer-contract.md),
-and the [synthetic model-runner contract](docs/clean-room-synthetic-model-runner-contract.md).
+and the [synthetic model-runner contract](docs/clean-room-synthetic-model-runner-contract.md),
+the [Q20-dense classifier contract](docs/clean-room-q20-classifier-contract.md).
 
 ## Public synthetic Q20 check
 
@@ -75,10 +76,14 @@ make test-q20-residual
 make test-q20-attention-block
 make test-q20-ffn-block
 make test-q20-layer
+make test-q20-embedding
+make test-q20-classifier
+make test-synthetic-runner
 make test-q20-rv32
 make test-q20-dense-projection-rv32
 make test-q20-layer-rv32
 make test-synthetic-model-rv32
+make test-synthetic-runner-rv32
 ```
 
 `test-static-model-view` validates a small synthetic typed tensor view without
@@ -91,8 +96,12 @@ only the synthetic Q20-dense and SiLU components. `test-q20-softmax` locally gen
 and run them on QEMU `virt`; they need `riscv64-unknown-elf-gcc` and
 `qemu-system-riscv32`. The second command checks the clean-room API's synthetic state machine:
 initialization, reset, invalid token, capacity, and failure-atomicity
-behavior. Neither command performs Transformer inference. A passing result is
-not a reproduction of the selected U1 workload or evidence of historical
+behavior. `test-q20-classifier` checks Q20-dense scores and the lowest-token-ID
+tie break. `test-synthetic-runner` performs a tiny authored Q20-dense,
+two-token/one-layer end-to-end synthetic step; it has caller-owned workspace
+and K/V cache, and checks reset, transaction rollback, and capacity behavior.
+Neither command performs inference on the selected workload. A passing result
+is not a reproduction of the selected U1 workload or evidence of historical
 `baseline_q20` equivalence.
 
 ## Licensing

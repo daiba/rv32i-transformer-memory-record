@@ -305,3 +305,13 @@ classifier, fixed-point, platform startup, linker, and fixture paths) are
 **Pending**. They must be traced through both internal repositories and
 compared against relevant upstream references before any source inclusion
 decision.
+
+## SA-028 — clean-room Q20 classifier and synthetic runner
+
+| Field | Record |
+|---|---|
+| Candidate | `docs/clean-room-q20-classifier-contract.md`, `include/cleanroom_q20_classifier.h`, `src/cleanroom_q20_classifier.c`, `tests/host/test_cleanroom_q20_classifier.c`, `include/cleanroom_synthetic_runner.h`, `src/cleanroom_synthetic_runner.c`, `tests/host/test_cleanroom_synthetic_runner.c`, `tests/rv32/test_cleanroom_synthetic_runner.c`, and `Makefile` additions. |
+| Classification | New repository-authored Q20-dense classifier/lowest-index argmax and synthetic end-to-end runner, contracts, tests, and build rules. |
+| Inputs and exclusions | Composes only included typed embedding, Q20-dense projection, synthetic layer, K/V cache, and generated local LUT interfaces. It contains no artifact tensor, tokenizer, fixture/prediction data, BNQ1 layout, ternary encoding, existing model core, or BNRV source. |
+| Behavior boundary | The classifier's equal-score rule selects the lowest token ID. The runner uses caller-owned workspace and cache, accepts only a shaped Q20-dense synthetic view, and rolls back newly appended per-layer K/V entries if a subsequent layer or classifier fails. Tests use a tiny authored two-token view only. |
+| Decision | **Included.** This is synthetic clean-room infrastructure, not selected-workload inference, `baseline_q20` equivalence, or a general tokenizer/generation implementation. |
